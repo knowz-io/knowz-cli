@@ -6,7 +6,7 @@
   Latest release:
     irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1 | iex
   A specific release:
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1))) -Version 0.5.5
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1))) -Version X.Y.Z
 
   Downloads knowz-cli-v<version>-win32-x64.tar.gz and SHA256SUMS, verifies the checksum, installs
   into %LOCALAPPDATA%\Knowz\cli\<version> and puts a knowz launcher in %LOCALAPPDATA%\Knowz\bin,
