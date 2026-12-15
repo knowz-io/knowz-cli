@@ -266,3 +266,4 @@ fi
 
 echo "Installed Knowz CLI $VERSION at $INSTALL_DIR"
 echo "Launcher: $LINK_PATH"
+echo "Optional coding assistant setup: run knowz repo agents in your project."
