@@ -1,6 +1,6 @@
 # Knowz CLI
 
-`knowz` is the command-line client for Knowz. Connect to Knowz Cloud, your selfhosted instance or another compatible Knowz endpoint; work with knowledge, vaults, files and agent memory from the terminal; and start a local Knowz on your own machine with `knowz up`. This page describes CLI 0.5.35.
+`knowz` is the command-line client for Knowz. Connect to Knowz Cloud, your selfhosted instance or another compatible Knowz endpoint; work with knowledge, vaults, files and agent memory from the terminal; and start a local Knowz on your own machine with `knowz up`. This page describes CLI 0.5.36.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ macOS and Linux:
 curl -fsSL https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.sh | sh
 ```
 
-This installs into `~/.knowz/cli/<version>` and links `knowz` into `~/.local/bin` (add that to your `PATH` if it is not there). Pin a version with `curl -fsSL https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.sh | sh -s -- --version 0.5.35`; use `--prefix /absolute/path` for an isolated installation.
+This installs into `~/.knowz/cli/<version>` and links `knowz` into `~/.local/bin` (add that to your `PATH` if it is not there). Pin a version with `curl -fsSL https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.sh | sh -s -- --version 0.5.36`; use `--prefix /absolute/path` for an isolated installation.
 
 Windows (PowerShell 5.1 or 7, x64):
 
@@ -23,7 +23,7 @@ Windows (PowerShell 5.1 or 7, x64):
 irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1 | iex
 ```
 
-This installs into `%LOCALAPPDATA%\Knowz\cli\<version>` and adds `%LOCALAPPDATA%\Knowz\bin` to your user `PATH`; no administrator rights are needed. Open a new terminal afterwards. Pin a version with `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1))) -Version 0.5.35`. Windows on ARM: use npm.
+This installs into `%LOCALAPPDATA%\Knowz\cli\<version>` and adds `%LOCALAPPDATA%\Knowz\bin` to your user `PATH`; no administrator rights are needed. Open a new terminal afterwards. Pin a version with `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1))) -Version 0.5.36`. Windows on ARM: use npm.
 
 Both scripts select the newest release, download the archive for your platform and refuse to install anything that does not match `SHA256SUMS`.
 
@@ -54,27 +54,35 @@ After setup, open the printed local URL. Sign in with the local owner credential
 
 `knowz down` stops a runtime and keeps its data.
 
+## Search a Web Git Sync project
+
+Sign in with `knowz login` and let the first sync in Knowz Web finish. In the matching checkout, try `knowz search "retryBudget" --explain` with a name from your project. Add `--vault "$VAULT_ID"` if a different vault is selected.
+
+The first search can use the cloud while the CLI prepares a local copy. A strong match returns immediately from your device. For weaker matches the CLI searches locally and online in parallel. Searches can trigger background updates after a minute.
+
+On eligible ordinary vaults the CLI stores **readable text from the whole vault** in private plaintext files on this device. Offline access expires within five minutes of the last access check. Expiry leaves the files on disk. To prevent automatic copies, set `KNOWZ_GIT_LOCAL_SEARCH=off` before signing in or searching. To remove a copy, run `knowz sync cache --clear --vault "$VAULT_ID"` before changing credentials.
+
 ## Native installers
 
 Native packages include Node.js. The macOS packages are signed and notarized. The Windows MSI is unsigned. Use npm on Windows if you need an alternative. See release.json for each artifact.
 
 | Platform | Download |
 | --- | --- |
-| Linux x64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-linux-x64.tar.gz) |
-| Linux ARM64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-linux-arm64.tar.gz) |
-| macOS Intel | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-darwin-x64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-darwin-x64.tar.gz) |
-| macOS Apple Silicon | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-darwin-arm64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-darwin-arm64.tar.gz) |
-| Windows x64 | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-win32-x64.msi) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-v0.5.35-win32-x64.tar.gz) |
+| Linux x64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-linux-x64.tar.gz) |
+| Linux ARM64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-linux-arm64.tar.gz) |
+| macOS Intel | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-darwin-x64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-darwin-x64.tar.gz) |
+| macOS Apple Silicon | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-darwin-arm64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-darwin-arm64.tar.gz) |
+| Windows x64 | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-win32-x64.msi) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-v0.5.36-win32-x64.tar.gz) |
 
 ## Verify
 
-Every asset is listed in [SHA256SUMS](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/SHA256SUMS). For example, from the download folder:
+Every asset is listed in [SHA256SUMS](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/SHA256SUMS). For example, from the download folder:
 
 ```sh
-grep 'knowz-cli-v0.5.35-darwin-arm64.pkg$' SHA256SUMS | shasum -a 256 -c -   # Linux: sha256sum -c -
+grep 'knowz-cli-v0.5.36-darwin-arm64.pkg$' SHA256SUMS | shasum -a 256 -c -   # Linux: sha256sum -c -
 ```
 
-On Windows, compare `(Get-FileHash .\knowz-cli-v0.5.35-win32-x64.msi -Algorithm SHA256).Hash` with its line in `SHA256SUMS`. [release.json](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/release.json) records exact compatibility, image digests and per-artifact signing status.
+On Windows, compare `(Get-FileHash .\knowz-cli-v0.5.36-win32-x64.msi -Algorithm SHA256).Hash` with its line in `SHA256SUMS`. [release.json](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/release.json) records exact compatibility, image digests and per-artifact signing status.
 
 ## Platform notes
 
@@ -103,7 +111,7 @@ From a trusted checkout run `knowz repo agents` or choose **Settings → Project
 
 Preview without changing files with `knowz repo setup --vault VAULT_ID --agents codex,gemini --participation verify --dry-run`. Preview removal with `knowz repo agents remove --agents codex,gemini --dry-run`. Remove the preview flag to apply.
 
-Download the [Claude skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-SKILL.md) or [Codex skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.35/knowz-cli-codex-SKILL.md) for this CLI version. The inventory is generated from the same command manifest as the native and npm packages.
+Download the [Claude skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-SKILL.md) or [Codex skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.36/knowz-cli-codex-SKILL.md) for this CLI version. The inventory is generated from the same command manifest as the native and npm packages.
 
 ## Editions and source
 
