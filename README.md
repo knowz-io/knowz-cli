@@ -1,6 +1,6 @@
 # Knowz CLI
 
-`knowz` is the command-line client for Knowz. Connect to Knowz Cloud, your selfhosted instance or another compatible Knowz endpoint; work with knowledge, vaults, files and agent memory from the terminal; and start a local Knowz on your own machine with `knowz up`. This page describes CLI 0.5.38.
+`knowz` is the command-line client for Knowz. Connect to Knowz Cloud, your selfhosted instance or another compatible Knowz endpoint; work with knowledge, vaults, files and agent memory from the terminal; and start a local Knowz on your own machine with `knowz up`. This page describes CLI 0.5.39.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ macOS and Linux:
 curl -fsSL https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.sh | sh
 ```
 
-This installs into `~/.knowz/cli/<version>` and links `knowz` into `~/.local/bin` (add that to your `PATH` if it is not there). Pin a version with `curl -fsSL https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.sh | sh -s -- --version 0.5.38`; use `--prefix /absolute/path` for an isolated installation.
+This installs into `~/.knowz/cli/<version>` and links `knowz` into `~/.local/bin` (add that to your `PATH` if it is not there). Pin a version with `curl -fsSL https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.sh | sh -s -- --version 0.5.39`; use `--prefix /absolute/path` for an isolated installation.
 
 Windows (PowerShell 5.1 or 7, x64):
 
@@ -23,7 +23,7 @@ Windows (PowerShell 5.1 or 7, x64):
 irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1 | iex
 ```
 
-This installs into `%LOCALAPPDATA%\Knowz\cli\<version>` and adds `%LOCALAPPDATA%\Knowz\bin` to your user `PATH`; no administrator rights are needed. Open a new terminal afterwards. Pin a version with `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1))) -Version 0.5.38`. Windows on ARM: use npm.
+This installs into `%LOCALAPPDATA%\Knowz\cli\<version>` and adds `%LOCALAPPDATA%\Knowz\bin` to your user `PATH`; no administrator rights are needed. Open a new terminal afterwards. Pin a version with `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/knowz-io/knowz-cli/main/install.ps1))) -Version 0.5.39`. Windows on ARM: use npm.
 
 Both scripts select the newest release, download the archive for your platform and refuse to install anything that does not match `SHA256SUMS`.
 
@@ -64,27 +64,43 @@ The first search can use the cloud while the CLI prepares a local copy. A strong
 
 On eligible ordinary vaults the CLI stores **readable text from the whole vault** in private plaintext files on this device. Offline access expires within five minutes of the last access check. Expiry leaves the files on disk. To prevent automatic copies, set `KNOWZ_GIT_LOCAL_SEARCH=off` before signing in or searching. To remove a copy, run `knowz sync cache --clear --vault "$VAULT_ID"` before changing credentials.
 
+## Find a source or ask for a summary
+
+Start with `knowz search` if you or your coding agent can answer from the evidence. To look up a source in Ask or Chat, set `VAULT_ID` to the UUID of a synced vault. Replace the example identifier with one from that vault.
+
+```sh
+knowz ask "Find holdMinutes" --vault "$VAULT_ID" --explain
+knowz chat "Summarize room holds" --vault "$VAULT_ID" --explain
+knowz chat --vault "$VAULT_ID"
+knowz knowledge get "$ITEM_ID" --vault "$VAULT_ID" --cache-only --content
+```
+
+- **Direct lookup** — A current, strong match can return labeled excerpts and source IDs immediately, with no model call. Ask needs an explicit vault for automatic local lookup. Ordinary unscoped Ask still spans accessible vaults online. Chat uses the selected project or profile default when available. A cold lookup can use the server while a worker checks eligibility and builds the same private index as Search.
+- **Generated answer** — Summaries, explanations and unresolved questions use the hosted service when allowed. `source=hybrid` means the CLI also found related local items. They appear separately as `localMatches` in JSON. The service gets the question and prior hosted conversation. The CLI keeps local turns and passages out of that history. Name the topic again when moving from a local excerpt to a hosted summary.
+- **Choose a route** — `--cloud` requests generation directly. `--cache-only` shows excerpts from a current snapshot without a network request, refresh or AI. Private projects keep queries local and can refresh the vault in the background. Explicit generation options such as Chat modes, spoken output and personas require hosted access.
+- **Open a source** — In interactive Chat, including the menu, use `/sources`, then `/open 1` for the first item in the current vault snapshot. `/reset` clears the list. From the shell, set `ITEM_ID` to the item UUID. Cached reads include text and basic metadata. Fetch live details before editing.
+
 ## Native installers
 
 Native packages include Node.js. The macOS packages are signed and notarized. The Windows MSI is unsigned. Use npm on Windows if you need an alternative. See release.json for each artifact.
 
 | Platform | Download |
 | --- | --- |
-| Linux x64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-linux-x64.tar.gz) |
-| Linux ARM64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-linux-arm64.tar.gz) |
-| macOS Intel | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-darwin-x64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-darwin-x64.tar.gz) |
-| macOS Apple Silicon | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-darwin-arm64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-darwin-arm64.tar.gz) |
-| Windows x64 | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-win32-x64.msi) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-v0.5.38-win32-x64.tar.gz) |
+| Linux x64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-linux-x64.tar.gz) |
+| Linux ARM64 | [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-linux-arm64.tar.gz) |
+| macOS Intel | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-darwin-x64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-darwin-x64.tar.gz) |
+| macOS Apple Silicon | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-darwin-arm64.pkg) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-darwin-arm64.tar.gz) |
+| Windows x64 | [Installer](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-win32-x64.msi) · [Archive](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-v0.5.39-win32-x64.tar.gz) |
 
 ## Verify
 
-Every asset is listed in [SHA256SUMS](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/SHA256SUMS). For example, from the download folder:
+Every asset is listed in [SHA256SUMS](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/SHA256SUMS). For example, from the download folder:
 
 ```sh
-grep 'knowz-cli-v0.5.38-darwin-arm64.pkg$' SHA256SUMS | shasum -a 256 -c -   # Linux: sha256sum -c -
+grep 'knowz-cli-v0.5.39-darwin-arm64.pkg$' SHA256SUMS | shasum -a 256 -c -   # Linux: sha256sum -c -
 ```
 
-On Windows, compare `(Get-FileHash .\knowz-cli-v0.5.38-win32-x64.msi -Algorithm SHA256).Hash` with its line in `SHA256SUMS`. [release.json](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/release.json) records exact compatibility, image digests and per-artifact signing status.
+On Windows, compare `(Get-FileHash .\knowz-cli-v0.5.39-win32-x64.msi -Algorithm SHA256).Hash` with its line in `SHA256SUMS`. [release.json](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/release.json) records exact compatibility, image digests and per-artifact signing status.
 
 ## Platform notes
 
@@ -113,7 +129,7 @@ From a trusted checkout run `knowz repo agents` or choose **Settings → Project
 
 Preview without changing files with `knowz repo setup --vault VAULT_ID --agents codex,gemini --participation verify --dry-run`. Preview removal with `knowz repo agents remove --agents codex,gemini --dry-run`. Remove the preview flag to apply.
 
-Download the [Claude skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-SKILL.md) or [Codex skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.38/knowz-cli-codex-SKILL.md) for this CLI version. The inventory is generated from the same command manifest as the native and npm packages.
+Download the [Claude skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-SKILL.md) or [Codex skill](https://github.com/knowz-io/knowz-cli/releases/download/v0.5.39/knowz-cli-codex-SKILL.md) for this CLI version. The inventory is generated from the same command manifest as the native and npm packages.
 
 ### See parallel work
 
