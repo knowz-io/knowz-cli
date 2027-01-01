@@ -206,7 +206,7 @@ param(
     Write-Host '  knowz --version'
     Write-Host '  knowz repo agents             # optional coding assistant setup in a project'
     Write-Host '  knowz up                      # free selfhosted edition; needs Docker Desktop running'
-    Write-Host '  knowz up --edition portable   # Knowz platform with a Knowz plan (device link, no GHCR token)'
+    Write-Host '  knowz activate                # activate a Knowz Platform license, then: knowz up --edition portable'
     Write-Host "Uninstall: powershell -ExecutionPolicy Bypass -File `"$(Join-Path $installDir 'uninstall.ps1')`""
   }
 
